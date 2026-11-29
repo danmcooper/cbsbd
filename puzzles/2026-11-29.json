@@ -1,0 +1,916 @@
+{
+  "formatVersion": 1,
+  "id": "375c727edb52",
+  "date": "2026-11-29",
+  "title": "The criminals aren't fans of history",
+  "difficulty": "Hard",
+  "width": 4,
+  "height": 5,
+  "initialReveals": [
+    9
+  ],
+  "source": "cluesbysam.com",
+  "people": [
+    {
+      "name": "andre",
+      "profession": "judge",
+      "gender": "male",
+      "criminal": false,
+      "clue": "Only one column has more than 3 innocents",
+      "origHint": "only_one_unit_has_more_than_n_traits(col,innocent,3)",
+      "paths": [
+        [
+          9,
+          6,
+          7,
+          15,
+          19,
+          1,
+          4,
+          14,
+          17
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "barnie",
+      "profession": "judge",
+      "gender": "male",
+      "criminal": true,
+      "clue": "There are as many innocent #PROFS:judge as there are innocent #PROFS:sleuth",
+      "origHint": "equal_number_of_traits_in_units(unit(profession,judge),unit(profession,sleuth),innocent)",
+      "paths": [
+        [
+          9,
+          7,
+          15,
+          19
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "chris",
+      "profession": "teacher",
+      "gender": "male",
+      "criminal": true,
+      "clue": "I found an ancient tablet. But it doesn't have any apps.",
+      "origHint": null,
+      "paths": [
+        [
+          9,
+          6,
+          7,
+          15,
+          19,
+          1,
+          4,
+          14,
+          17,
+          0,
+          16
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "diane",
+      "profession": "teacher",
+      "gender": "female",
+      "criminal": true,
+      "clue": "All I found was a dusty book...",
+      "origHint": null,
+      "paths": [
+        [
+          9,
+          6,
+          7,
+          15,
+          19,
+          1,
+          4,
+          14,
+          17,
+          0,
+          16
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "evie",
+      "profession": "judge",
+      "gender": "female",
+      "criminal": false,
+      "clue": "#NAME:17 has 4 innocent neighbors",
+      "origHint": "amb_number_of_traits_in_unit(unit(neighbor,17),innocent,4)",
+      "paths": [
+        [
+          9,
+          6,
+          7,
+          15,
+          19,
+          1
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "gabe",
+      "profession": "judge",
+      "gender": "male",
+      "criminal": false,
+      "clue": "An investment in knowledge pays the best interest!",
+      "origHint": null,
+      "paths": [
+        [
+          9,
+          6,
+          7,
+          15,
+          19,
+          1,
+          4,
+          14,
+          17,
+          0,
+          16
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "henry",
+      "profession": "teacher",
+      "gender": "male",
+      "criminal": false,
+      "clue": "All innocents #BETWEEN:pair(0,16) are connected",
+      "origHint": "all_traits_are_neighbors_in_unit(unit(between,pair(0,16)),innocent)",
+      "paths": [
+        [
+          9
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "ivan",
+      "profession": "teacher",
+      "gender": "male",
+      "criminal": false,
+      "clue": "1 of the 2 criminals neighboring #NAME:11 is #BETWEEN:pair(3,19)",
+      "origHint": "amb_unit_shares_n_out_of_n_traits_with_unit(unit(neighbor,11),unit(between,pair(3,19)),criminal,1,2)",
+      "paths": [
+        [
+          9
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "jason",
+      "profession": "sleuth",
+      "gender": "male",
+      "criminal": false,
+      "clue": "I hear there's been a break-in at the museum.",
+      "origHint": null,
+      "paths": [
+        [
+          9,
+          6,
+          7,
+          15,
+          19
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "kumar",
+      "profession": "sleuth",
+      "gender": "male",
+      "criminal": false,
+      "clue": "#NAME:2 and #NAME:3 have 2 innocent neighbors in common",
+      "origHint": "amb_units_share_n_traits(unit(neighbor,2),unit(neighbor,3),innocent,2)",
+      "paths": [],
+      "face": null
+    },
+    {
+      "name": "lucy",
+      "profession": "sleuth",
+      "gender": "female",
+      "criminal": true,
+      "clue": "We went there to earn, not to learn!",
+      "origHint": null,
+      "paths": [
+        [
+          9,
+          6,
+          7,
+          15,
+          19,
+          1,
+          4
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "mary",
+      "profession": "sleuth",
+      "gender": "female",
+      "criminal": false,
+      "clue": "Well, I hope you still learned something while there.",
+      "origHint": null,
+      "paths": [
+        [
+          9,
+          6,
+          7,
+          15,
+          19,
+          1,
+          4,
+          14,
+          17,
+          0,
+          16
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "noah",
+      "profession": "singer",
+      "gender": "male",
+      "criminal": false,
+      "clue": "Well, I have nothing against the criminals civilizing themselves.",
+      "origHint": null,
+      "paths": [
+        [
+          9,
+          6,
+          7,
+          15,
+          19,
+          1,
+          4
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "paula",
+      "profession": "singer",
+      "gender": "female",
+      "criminal": true,
+      "clue": "Does anyone want these shiny flip-flops?",
+      "origHint": null,
+      "paths": [
+        [
+          9,
+          6,
+          7,
+          15,
+          19,
+          1,
+          4,
+          14,
+          17,
+          0,
+          16
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "quita",
+      "profession": "singer",
+      "gender": "female",
+      "criminal": false,
+      "clue": "There's an odd number of innocents in column #C:2",
+      "origHint": "odd_number_of_traits_in_unit(unit(col,2),innocent)",
+      "paths": [
+        [
+          9,
+          6,
+          7,
+          15,
+          19,
+          1,
+          4
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "samira",
+      "profession": "singer",
+      "gender": "female",
+      "criminal": true,
+      "clue": "#NAME:19 is one of 10 innocents on the edges",
+      "origHint": "is_one_of_n_traits_in_unit(unit(edge,void),19,innocent,10)",
+      "paths": [
+        [
+          9,
+          7
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "vicky",
+      "profession": "mech",
+      "gender": "female",
+      "criminal": false,
+      "clue": "There are more criminals in row #R:1 than row #R:3",
+      "origHint": "more_traits_in_unit_than_unit(unit(row,1),unit(row,3),criminal)",
+      "paths": [
+        [
+          9,
+          6,
+          7,
+          15,
+          19,
+          1,
+          4,
+          14,
+          17,
+          0
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "winnie",
+      "profession": "mech",
+      "gender": "female",
+      "criminal": false,
+      "clue": "1 #PROF:judge has an innocent directly above them",
+      "origHint": "amb_n_in_unit_have_trait_in_dir(unit(profession,judge),innocent,0,-1,1)",
+      "paths": [
+        [
+          9,
+          6,
+          7,
+          15,
+          19,
+          1,
+          4,
+          14
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "yusef",
+      "profession": "mech",
+      "gender": "male",
+      "criminal": false,
+      "clue": "If you want to visit again, it's free on Fridays.",
+      "origHint": null,
+      "paths": [
+        [
+          9,
+          6,
+          7,
+          15,
+          19,
+          1,
+          4,
+          14,
+          17,
+          0,
+          16
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "zoya",
+      "profession": "mech",
+      "gender": "female",
+      "criminal": false,
+      "clue": "Both innocents #BETWEEN:pair(1,13) are connected",
+      "origHint": "both_traits_are_neighbors_in_unit(unit(between,pair(1,13)),innocent)",
+      "paths": [
+        [
+          9,
+          7,
+          15
+        ]
+      ],
+      "face": null
+    }
+  ],
+  "hints": [
+    {
+      "flipped": [
+        9
+      ],
+      "clues": [
+        9
+      ],
+      "reveals": [
+        6,
+        7
+      ]
+    },
+    {
+      "flipped": [
+        9,
+        6,
+        7
+      ],
+      "clues": [
+        7
+      ],
+      "reveals": [
+        15
+      ]
+    },
+    {
+      "flipped": [
+        6,
+        7,
+        9,
+        15
+      ],
+      "clues": [
+        15
+      ],
+      "reveals": [
+        19
+      ]
+    },
+    {
+      "flipped": [
+        19,
+        6,
+        7,
+        9,
+        15
+      ],
+      "clues": [
+        19
+      ],
+      "reveals": [
+        1
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        19,
+        6,
+        7,
+        9,
+        15
+      ],
+      "clues": [
+        15,
+        6
+      ],
+      "reveals": [
+        8
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        15,
+        19
+      ],
+      "clues": [
+        6,
+        1
+      ],
+      "reveals": [
+        4
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        4,
+        6,
+        7,
+        9,
+        12,
+        15,
+        19
+      ],
+      "clues": [
+        6
+      ],
+      "reveals": [
+        8
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        4,
+        6,
+        7,
+        9,
+        14,
+        15,
+        19
+      ],
+      "clues": [
+        7
+      ],
+      "reveals": [
+        10
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        15,
+        19
+      ],
+      "clues": [
+        6,
+        4
+      ],
+      "reveals": [
+        12
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        4,
+        6,
+        7,
+        9,
+        10,
+        15,
+        19
+      ],
+      "clues": [
+        7
+      ],
+      "reveals": [
+        14
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        12,
+        15,
+        19
+      ],
+      "clues": [
+        7,
+        1,
+        4,
+        19
+      ],
+      "reveals": [
+        10,
+        14
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        4,
+        6,
+        7,
+        9,
+        10,
+        14,
+        15,
+        17,
+        19
+      ],
+      "clues": [
+        17
+      ],
+      "reveals": [
+        0
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        19
+      ],
+      "clues": [
+        19,
+        14
+      ],
+      "reveals": [
+        17
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        4,
+        6,
+        7,
+        9,
+        10,
+        14,
+        15,
+        16,
+        17,
+        19
+      ],
+      "clues": [
+        6
+      ],
+      "reveals": [
+        12,
+        8
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        17,
+        19
+      ],
+      "clues": [
+        15,
+        0
+      ],
+      "reveals": [
+        16
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        17,
+        19
+      ],
+      "clues": [
+        15,
+        16
+      ],
+      "reveals": [
+        11
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "clues": [
+        0
+      ],
+      "reveals": [
+        2
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        19
+      ],
+      "clues": [
+        0
+      ],
+      "reveals": [
+        3
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        17,
+        19
+      ],
+      "clues": [
+        0
+      ],
+      "reveals": [
+        13
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19
+      ],
+      "clues": [
+        19
+      ],
+      "reveals": [
+        5
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        19
+      ],
+      "clues": [
+        1
+      ],
+      "reveals": [
+        5
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19
+      ],
+      "clues": [
+        1
+      ],
+      "reveals": [
+        11
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        17,
+        19
+      ],
+      "clues": [
+        15
+      ],
+      "reveals": [
+        11,
+        18
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19
+      ],
+      "clues": [
+        4
+      ],
+      "reveals": [
+        18
+      ]
+    }
+  ]
+}
