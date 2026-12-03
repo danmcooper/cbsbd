@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-02",
+    "slug": "2026-12-02",
+    "variant": "real",
+    "id": "8e209f2afaab",
+    "difficulty": "Medium",
+    "title": "One innocent has his priorities straight",
+    "width": 4,
+    "height": 5
+  },
+  {
+    "date": "2026-12-02",
+    "slug": "2026-12-02-dan",
+    "variant": "dan",
+    "id": "9d89aa865c00",
+    "difficulty": "Hard",
+    "title": "Chalk Marks on the Platform",
+    "width": 4,
+    "height": 5
+  },
+  {
     "date": "2026-12-01",
     "slug": "2026-12-01",
     "variant": "real",
