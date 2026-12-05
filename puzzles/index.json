@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-05",
+    "slug": "2026-12-05",
+    "variant": "real",
+    "id": "d18e2a5cc738",
+    "difficulty": "Hard",
+    "title": "The criminals are soon rolling in dough",
+    "width": 4,
+    "height": 5
+  },
+  {
+    "date": "2026-12-05",
+    "slug": "2026-12-05-dan",
+    "variant": "dan",
+    "id": "f00d247aa425",
+    "difficulty": "Medium",
+    "title": "Line Up by the Fence",
+    "width": 5,
+    "height": 6
+  },
+  {
     "date": "2026-12-04",
     "slug": "2026-12-04",
     "variant": "real",
