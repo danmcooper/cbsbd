@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-06",
+    "slug": "2026-12-06",
+    "variant": "real",
+    "id": "541e814b0ddc",
+    "difficulty": "Hard",
+    "title": "The criminals clearly went to business school",
+    "width": 4,
+    "height": 5
+  },
+  {
+    "date": "2026-12-06",
+    "slug": "2026-12-06-dan",
+    "variant": "dan",
+    "id": "bb520d081503",
+    "difficulty": "Medium",
+    "title": "Four Rows, One Confession",
+    "width": 6,
+    "height": 6
+  },
+  {
     "date": "2026-12-05",
     "slug": "2026-12-05",
     "variant": "real",
