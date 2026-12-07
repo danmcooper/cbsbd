@@ -1,0 +1,478 @@
+{
+  "formatVersion": 1,
+  "id": "6ffd42dddb89",
+  "date": "2026-12-07",
+  "title": "The Greenhouse Roster",
+  "difficulty": "Hard",
+  "width": 3,
+  "height": 4,
+  "initialReveals": [
+    11
+  ],
+  "source": "generated",
+  "variant": "dan",
+  "people": [
+    {
+      "name": "Bram",
+      "profession": "mechanic",
+      "gender": "male",
+      "criminal": false,
+      "clue": "#NAME:9 has more criminal neighbors than #NAME:2",
+      "origHint": "more_traits_in_unit_than_unit(unit(neighbor,9),unit(neighbor,2),criminal)",
+      "paths": [
+        [
+          2
+        ]
+      ],
+      "face": "👨‍🔧"
+    },
+    {
+      "name": "Cleo",
+      "profession": "clerk",
+      "gender": "female",
+      "criminal": false,
+      "clue": "Only one person neighboring #NAME:2 has an innocent directly above them",
+      "origHint": "n_in_unit_have_trait_in_dir(unit(neighbor,2),innocent,0,-1,1)",
+      "paths": [
+        [
+          10,
+          11
+        ]
+      ],
+      "face": "👩‍💼"
+    },
+    {
+      "name": "Iris",
+      "profession": "teacher",
+      "gender": "female",
+      "criminal": true,
+      "clue": "There are exactly 2 innocents in row 1",
+      "origHint": "number_of_traits_in_unit(unit(row,1),innocent,2)",
+      "paths": [
+        [
+          1
+        ]
+      ],
+      "face": "👩‍🏫"
+    },
+    {
+      "name": "Jonas",
+      "profession": "painter",
+      "gender": "male",
+      "criminal": false,
+      "clue": "I was counting crates, not people.",
+      "origHint": null,
+      "paths": [
+        [
+          5,
+          10,
+          11
+        ],
+        [
+          0,
+          5,
+          11
+        ],
+        [
+          1,
+          5,
+          11
+        ]
+      ],
+      "face": "👨‍🎨"
+    },
+    {
+      "name": "Kira",
+      "profession": "doctor",
+      "gender": "female",
+      "criminal": false,
+      "clue": "#NAME:9 has only one criminal neighbor",
+      "origHint": "number_of_traits_in_unit(unit(neighbor,9),criminal,1)",
+      "paths": [
+        [
+          0,
+          11
+        ]
+      ],
+      "face": "👩‍⚕️"
+    },
+    {
+      "name": "Lorenzo",
+      "profession": "pilot",
+      "gender": "male",
+      "criminal": false,
+      "clue": "Exactly 2 innocents in row 2 have an innocent directly below them",
+      "origHint": "n_t_in_unit_have_trait_in_dir(unit(row,2),innocent,innocent,0,1,2)",
+      "paths": [
+        [
+          0,
+          4
+        ]
+      ],
+      "face": "👨‍✈️"
+    },
+    {
+      "name": "Mira",
+      "profession": "doctor",
+      "gender": "female",
+      "criminal": false,
+      "clue": "I never remember faces.",
+      "origHint": null,
+      "paths": [
+        [
+          4,
+          10,
+          11
+        ],
+        [
+          0,
+          4,
+          11
+        ],
+        [
+          1,
+          4,
+          11
+        ]
+      ],
+      "face": "👩‍⚕️"
+    },
+    {
+      "name": "Novak",
+      "profession": "teacher",
+      "gender": "male",
+      "criminal": true,
+      "clue": "Exactly 2 of the 3 innocents in row 4 are #NAMES:8 neighbors",
+      "origHint": "unit_shares_n_out_of_n_traits_with_unit(unit(row,4),unit(neighbor,8),innocent,2,3)",
+      "paths": [
+        [
+          0,
+          11
+        ]
+      ],
+      "face": "👨‍🏫"
+    },
+    {
+      "name": "Orla",
+      "profession": "painter",
+      "gender": "female",
+      "criminal": false,
+      "clue": "Somebody moved my chair, that is all I know.",
+      "origHint": null,
+      "paths": [
+        [
+          5,
+          10,
+          11
+        ],
+        [
+          0,
+          5,
+          11
+        ],
+        [
+          1,
+          5,
+          11
+        ]
+      ],
+      "face": "👩‍🎨"
+    },
+    {
+      "name": "Quinn",
+      "profession": "clerk",
+      "gender": "female",
+      "criminal": false,
+      "clue": "I was tying my shoelace the whole time.",
+      "origHint": null,
+      "paths": [
+        [
+          7
+        ]
+      ],
+      "face": "👩‍💼"
+    },
+    {
+      "name": "Tomas",
+      "profession": "mechanic",
+      "gender": "male",
+      "criminal": false,
+      "clue": "#NAME:6 has more criminal neighbors than #NAME:0",
+      "origHint": "more_traits_in_unit_than_unit(unit(neighbor,6),unit(neighbor,0),criminal)",
+      "paths": [
+        [
+          11
+        ]
+      ],
+      "face": "👨‍🔧"
+    },
+    {
+      "name": "Yara",
+      "profession": "pilot",
+      "gender": "female",
+      "criminal": false,
+      "clue": "#NAME:10 is one of 3 innocents in column #C:2",
+      "origHint": "is_one_of_n_traits_in_unit(unit(col,2),10,innocent,3)",
+      "paths": [],
+      "face": "👩‍✈️"
+    }
+  ],
+  "hints": [
+    {
+      "flipped": [
+        2
+      ],
+      "clues": [
+        2
+      ],
+      "reveals": [
+        0,
+        1
+      ]
+    },
+    {
+      "flipped": [
+        10,
+        11
+      ],
+      "clues": [
+        10,
+        11
+      ],
+      "reveals": [
+        1
+      ]
+    },
+    {
+      "flipped": [
+        1
+      ],
+      "clues": [
+        1
+      ],
+      "reveals": [
+        2
+      ]
+    },
+    {
+      "flipped": [
+        5,
+        10,
+        11
+      ],
+      "clues": [
+        5,
+        10,
+        11
+      ],
+      "reveals": [
+        1,
+        3,
+        6,
+        8
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        5,
+        11
+      ],
+      "clues": [
+        0,
+        5,
+        11
+      ],
+      "reveals": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        5,
+        11
+      ],
+      "clues": [
+        5,
+        11
+      ],
+      "reveals": [
+        3,
+        6,
+        8,
+        10
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        11
+      ],
+      "clues": [
+        0,
+        11
+      ],
+      "reveals": [
+        1,
+        4,
+        7,
+        10
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        4
+      ],
+      "clues": [
+        0,
+        4
+      ],
+      "reveals": [
+        1,
+        5
+      ]
+    },
+    {
+      "flipped": [
+        4,
+        10,
+        11
+      ],
+      "clues": [
+        4,
+        10,
+        11
+      ],
+      "reveals": [
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        4,
+        11
+      ],
+      "clues": [
+        0,
+        4,
+        11
+      ],
+      "reveals": [
+        1,
+        5,
+        6,
+        7,
+        10
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        4,
+        11
+      ],
+      "clues": [
+        4,
+        11
+      ],
+      "reveals": [
+        6,
+        7,
+        10
+      ]
+    },
+    {
+      "flipped": [
+        7
+      ],
+      "clues": [
+        7
+      ],
+      "reveals": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "flipped": [
+        11
+      ],
+      "clues": [
+        11
+      ],
+      "reveals": [
+        10
+      ]
+    },
+    {
+      "flipped": [
+        7,
+        11
+      ],
+      "clues": [
+        11
+      ],
+      "reveals": [
+        1,
+        4,
+        10
+      ]
+    },
+    {
+      "flipped": [
+        5,
+        7
+      ],
+      "clues": [
+        5
+      ],
+      "reveals": [
+        3,
+        6,
+        8
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        6,
+        10
+      ],
+      "clues": [
+        0
+      ],
+      "reveals": [
+        1,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        4,
+        11
+      ],
+      "clues": [
+        11
+      ],
+      "reveals": [
+        7,
+        10
+      ]
+    }
+  ]
+}

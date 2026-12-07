@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-07",
+    "slug": "2026-12-07",
+    "variant": "real",
+    "id": "5d56203bc4f4",
+    "difficulty": "Easy",
+    "title": "The criminals missed the point",
+    "width": 4,
+    "height": 5
+  },
+  {
+    "date": "2026-12-07",
+    "slug": "2026-12-07-dan",
+    "variant": "dan",
+    "id": "6ffd42dddb89",
+    "difficulty": "Hard",
+    "title": "The Greenhouse Roster",
+    "width": 3,
+    "height": 4
+  },
+  {
     "date": "2026-12-06",
     "slug": "2026-12-06",
     "variant": "real",
