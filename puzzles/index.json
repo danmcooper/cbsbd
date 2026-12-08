@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-08",
+    "slug": "2026-12-08",
+    "variant": "real",
+    "id": "e92e97c28f6a",
+    "difficulty": "Medium",
+    "title": "One innocent is missing his Last Christmas",
+    "width": 4,
+    "height": 5
+  },
+  {
+    "date": "2026-12-08",
+    "slug": "2026-12-08-dan",
+    "variant": "dan",
+    "id": "7c216e229a52",
+    "difficulty": "Tricky",
+    "title": "Line Up by the Fence",
+    "width": 4,
+    "height": 4
+  },
+  {
     "date": "2026-12-07",
     "slug": "2026-12-07",
     "variant": "real",
