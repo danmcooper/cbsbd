@@ -55,10 +55,13 @@ describe('offsetIndex', () => {
 });
 
 describe('isConnected', () => {
-  it('accepts a diagonal chain and the empty/singleton sets', () => {
-    expect(isConnected(g, [0, 5, 10])).toBe(true);
+  it('accepts an orthogonal chain and the empty/singleton sets', () => {
+    expect(isConnected(g, [0, 1, 5])).toBe(true);
     expect(isConnected(g, [])).toBe(true);
     expect(isConnected(g, [7])).toBe(true);
+  });
+  it('does not connect cards that only touch at a diagonal', () => {
+    expect(isConnected(g, [0, 5, 10])).toBe(false);
   });
   it('rejects two separated clumps', () => {
     expect(isConnected(g, [0, 1, 19])).toBe(false);

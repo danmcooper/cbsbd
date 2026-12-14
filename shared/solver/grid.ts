@@ -72,6 +72,23 @@ export function cornerMembers(g: Grid): number[] {
   return [0, g.width - 1, g.size - g.width, g.size - 1].sort((a, b) => a - b);
 }
 
+const ORTHOGONAL = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+] as const;
+
+/**
+ * Whether `members` form one orthogonally connected group.
+ *
+ * Neighbors in this game include diagonals, but "connected" does not. The
+ * archive settled this with 2026-12-03's "All innocents on the edges are
+ * connected": the source uses that clue alone to show both corner-adjacent
+ * singers are innocent, which only follows if two cards touching at a
+ * diagonal are not connected. On a line (every other archived instance) the
+ * two readings agree.
+ */
 export function isConnected(g: Grid, members: number[]): boolean {
   if (members.length <= 1) return true;
   const set = new Set(members);
@@ -79,7 +96,9 @@ export function isConnected(g: Grid, members: number[]): boolean {
   const queue = [members[0]];
   while (queue.length > 0) {
     const i = queue.pop() as number;
-    for (const j of neighbors(g, i)) {
+    for (const [dx, dy] of ORTHOGONAL) {
+      const j = offsetIndex(g, i, dx, dy);
+      if (j === null) continue;
       if (set.has(j) && !seen.has(j)) {
         seen.add(j);
         queue.push(j);

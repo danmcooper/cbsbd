@@ -34,6 +34,8 @@ export interface RenderOptions {
 
 const NO_EXTRAS: RenderOptions = {};
 const col = (n: number) => `#C:${n}`;
+/** The source has written rows as a #R: token, like columns, since 2026-11-06. */
+const row = (n: number) => `#R:${n}`;
 const between = (a: number, b: number) => `#BETWEEN:pair(${a},${b})`;
 
 /**
@@ -78,7 +80,7 @@ function bareQuantity(n: number, t: Trait): string {
 export function where(u: Unit): string {
   switch (u.kind) {
     case 'row':
-      return `in row${NBSP}${u.n}`;
+      return `in row${NBSP}${row(u.n)}`;
     case 'col':
       return `in column${NBSP}${col(u.n)}`;
     case 'neighbor':
@@ -160,9 +162,11 @@ function pairOfSameKind<U extends Unit>(u1: U, u2: Unit): asserts u2 is U {
 function dirSubject(u: Unit, n: number, o: RenderOptions): string {
   if (u.kind === 'profession') {
     if (o.professionTotals) return `Exactly ${n} of ${profN(u.name)}`;
-    return n === 1 ? `Only one ${prof(u.name)}` : `${n} ${profs(u.name)}`;
+    return n === 1 ? `Only 1 ${prof(u.name)}` : `${n} ${profs(u.name)}`;
   }
-  return n === 1 ? `Only one person ${wherePerson(u)}` : `${n} persons ${wherePerson(u)}`;
+  // Direction clues use the digit ("Only 1 person in a corner …"), unlike the
+  // spelled-out "Only one" of the row/column-count clues.
+  return n === 1 ? `Only 1 person ${wherePerson(u)}` : `${n} persons ${wherePerson(u)}`;
 }
 
 export const RENDERERS: Record<string, (a: HintArg[], o: RenderOptions) => string> = {
@@ -189,8 +193,15 @@ export const RENDERERS: Record<string, (a: HintArg[], o: RenderOptions) => strin
   min_number_of_traits_in_unit: (a) => {
     const t = argTrait(a, 1);
     const n = argNum(a, 2);
+    const u = argUnit(a, 0);
+    // "#NAME:9 has at least 6 innocent neighbors", every archive instance.
+    if (u.kind === 'neighbor') {
+      return n === 1
+        ? `${name(u.i)} has at least one ${t} neighbor`
+        : `${name(u.i)} has at least ${n} ${t} neighbors`;
+    }
     const verb = n === 1 ? 'There is' : 'There are';
-    return `${verb} at least ${bareQuantity(n, t)} ${where(argUnit(a, 0))}`;
+    return `${verb} at least ${bareQuantity(n, t)} ${where(u)}`;
   },
 
   // The source words it "up to", first seen on 2026-12-09.
@@ -230,7 +241,11 @@ export const RENDERERS: Record<string, (a: HintArg[], o: RenderOptions) => strin
       if (n !== 1) throw new UnsupportedShapeError('profession form only attested for n=1');
       return `There is at least one ${t} among all professions`;
     }
-    if (k === 'neighbor') return `Everyone has at least ${n} ${t} neighbors`;
+    if (k === 'neighbor') {
+      return n === 1
+        ? `Everyone has at least one ${t} neighbor`
+        : `Everyone has at least ${n} ${t} neighbors`;
+    }
     return `Each ${kindWord(k)} has at least ${bareQuantity(n, t)}`;
   },
 
@@ -268,7 +283,7 @@ export const RENDERERS: Record<string, (a: HintArg[], o: RenderOptions) => strin
         return `${name(u1.i)} has more ${t} neighbors than ${name(u2.i)}`;
       case 'row':
         pairOfSameKind(u1, u2);
-        return `There are more ${t}s in row${NBSP}${u1.n} than row${NBSP}${u2.n}`;
+        return `There are more ${t}s in row${NBSP}${row(u1.n)} than row${NBSP}${row(u2.n)}`;
       case 'col':
         pairOfSameKind(u1, u2);
         return `There are more ${t}s in column${NBSP}${col(u1.n)} than column${NBSP}${col(u2.n)}`;
@@ -313,7 +328,7 @@ export const RENDERERS: Record<string, (a: HintArg[], o: RenderOptions) => strin
         return `${name(u1.i)} has more ${t1} neighbors than ${name(u2.i)} has ${t2} ones`;
       case 'row':
         pairOfSameKind(u1, u2);
-        return `There are more ${t1}s in row${NBSP}${u1.n} than ${t2}s in row${NBSP}${u2.n}`;
+        return `There are more ${t1}s in row${NBSP}${row(u1.n)} than ${t2}s in row${NBSP}${row(u2.n)}`;
       case 'col':
         pairOfSameKind(u1, u2);
         return `There are more ${t1}s in column${NBSP}${col(u1.n)} than ${t2}s in column${NBSP}${col(u2.n)}`;
@@ -336,7 +351,7 @@ export const RENDERERS: Record<string, (a: HintArg[], o: RenderOptions) => strin
         return `${name(u1.i)} has as many ${t1} neighbors as ${name(u2.i)} has ${t2} ones`;
       case 'row':
         pairOfSameKind(u1, u2);
-        return `There are as many ${t1}s in row${NBSP}${u1.n} as ${t2}s in row${NBSP}${u2.n}`;
+        return `There are as many ${t1}s in row${NBSP}${row(u1.n)} as ${t2}s in row${NBSP}${row(u2.n)}`;
       case 'col':
         pairOfSameKind(u1, u2);
         return `There are as many ${t1}s in column${NBSP}${col(u1.n)} as ${t2}s in column${NBSP}${col(u2.n)}`;
@@ -386,14 +401,12 @@ export const RENDERERS: Record<string, (a: HintArg[], o: RenderOptions) => strin
     const t = argTrait(a, 1);
     const n = argNum(a, 2);
     const tail = n === 0 ? `no ${t}s` : `exactly ${bareQuantity(n, t)}`;
-    if (u.kind === 'row') return `Row${NBSP}${u.n} is the only row with ${tail}`;
+    if (u.kind === 'row') return `Row${NBSP}${row(u.n)} is the only row with ${tail}`;
     if (u.kind === 'col') return `Column${NBSP}${col(u.n)} is the only column with ${tail}`;
     if (u.kind === 'neighbor') {
-      // Ground truth (only_unit_has_exactly_n_traits, line 214) attests a neighbor-shaped
-      // clue: "NAME is the only one with exactly N criminal neighbor" — singular "neighbor"
-      // verbatim regardless of n. The brief's step-1 test expected this shape to throw;
-      // ground truth wins per task instructions, so we render it (bug-for-bug) instead.
-      return `${name(u.i)} is the only one with exactly ${n} ${t} neighbor`;
+      // Singular only for n=1: "exactly 1 criminal neighbor" (2026-08-23),
+      // "exactly 2 innocent neighbors" (2026-08-31).
+      return `${name(u.i)} is the only one with exactly ${n} ${t} neighbor${n === 1 ? '' : 's'}`;
     }
     throw new UnsupportedShapeError(`only_unit_has_exactly_n_traits over ${u.kind}`);
   },
@@ -405,7 +418,7 @@ export const RENDERERS: Record<string, (a: HintArg[], o: RenderOptions) => strin
     const t = argTrait(a, 1);
     const n = argNum(a, 2);
     const tail = `fewer than ${n} ${plural(t, n)}`;
-    if (u.kind === 'row') return `Row${NBSP}${u.n} is the only row with ${tail}`;
+    if (u.kind === 'row') return `Row${NBSP}${row(u.n)} is the only row with ${tail}`;
     if (u.kind === 'col') return `Column${NBSP}${col(u.n)} is the only column with ${tail}`;
     throw new UnsupportedShapeError(`only_unit_has_less_than_n_traits over ${u.kind}`);
   },
@@ -417,7 +430,7 @@ export const RENDERERS: Record<string, (a: HintArg[], o: RenderOptions) => strin
     const t = argTrait(a, 1);
     const n = argNum(a, 2);
     const tail = `more than ${n} ${plural(t, n)}`;
-    if (u.kind === 'row') return `Row${NBSP}${u.n} is the only row with ${tail}`;
+    if (u.kind === 'row') return `Row${NBSP}${row(u.n)} is the only row with ${tail}`;
     if (u.kind === 'col') return `Column${NBSP}${col(u.n)} is the only column with ${tail}`;
     throw new UnsupportedShapeError(`only_unit_has_more_than_n_traits over ${u.kind}`);
   },
@@ -542,14 +555,11 @@ export const RENDERERS: Record<string, (a: HintArg[], o: RenderOptions) => strin
     const t1 = argTrait(a, 1);
     const t2 = argTrait(a, 2);
     const n = argNum(a, 5);
-    // Ground truth (docs/superpowers/specs/2026-08-29-clue-templates.txt,
-    // n_t_in_unit_have_trait_in_dir section) anonymizes numbers, but cross-referencing real
-    // archive occurrences of n=1 shows the dominant phrasing is "Only one X in UNIT has ..."
-    // (3 of 4 real occurrences, e.g. puzzles/2026-08-02.json, puzzles/2026-08-20.json,
-    // puzzles/2026-08-27.json) — matching this file's convention of always saying "Only one"
-    // for a singular subject elsewhere. The brief's bare "One X ..." matched only the minority
-    // instance (puzzles/2026-07-21.json); ground truth's dominant form wins per task instructions.
-    const head = n === 1 ? `Only one ${t1}` : `Exactly ${n} ${t1}s`;
+    // For n=1 the archive says "Only 1 X in UNIT has …" (9 occurrences, e.g.
+    // puzzles/2026-11-22.json) over the older "Only one X …" (4, all before
+    // 2026-09-19) and a bare "One X …" (2026-07-21), the same digit form as the
+    // other direction clues.
+    const head = n === 1 ? `Only 1 ${t1}` : `Exactly ${n} ${t1}s`;
     const verb = n === 1 ? 'has' : 'have';
     return `${head} ${where(u)} ${verb} ${article(t2)} ${dirPhrase(argNum(a, 3), argNum(a, 4))}`;
   },
@@ -576,7 +586,22 @@ export const RENDERERS: Record<string, (a: HintArg[], o: RenderOptions) => strin
 export function render(h: Hint, options: RenderOptions = NO_EXTRAS): string {
   const fn = RENDERERS[h.pred];
   if (!fn) throw new UnsupportedShapeError(h.pred);
-  return fn(h.args, options);
+  const text = fn(h.args, options);
+  return h.amb ? dropQualifier(text) : text;
+}
+
+/**
+ * An `amb_` clue is the same clue worded without its "exactly"/"only" ("There
+ * are 2 innocents…", "1 of the 2 criminals…"). The meaning is unchanged; only
+ * the first qualifier goes, so "Only one column has exactly 2 innocents" keeps
+ * the "exactly" that belongs to the count.
+ */
+function dropQualifier(text: string): string {
+  const m = /\b(exactly|only) /i.exec(text);
+  if (!m) return text;
+  const rest = text.slice(m.index + m[0].length);
+  if (m.index > 0) return text.slice(0, m.index) + rest;
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
 }
 
 export function canRender(h: Hint): boolean {

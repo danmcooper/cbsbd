@@ -111,6 +111,10 @@ const dirIsStructurallyEmpty = (b: Board, members: number[], dx: number, dy: num
  * without them it is Tessa and the card flips. Nothing in the puzzle tells a player which
  * reading to use, so the clue is not solvable, only guessable. Restricting the predicate
  * to lines is what the archive does anyway, and it puts the question beyond asking.
+ *
+ * (Since settled: 2026-12-03 asked it of the edges, and the source's own solve
+ * needs the orthogonal reading — see `isConnected`. The line restriction stays;
+ * it keeps generated clues free of the question either way.)
  */
 const isLineUnit = (u: Unit): boolean => u.kind === 'between' || u.kind === 'row' || u.kind === 'col';
 

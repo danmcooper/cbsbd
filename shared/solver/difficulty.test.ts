@@ -94,7 +94,8 @@ describe('abstractShare separates the archive by human difficulty label', () => 
       for (const person of puzzle.people) {
         if (person.origHint === null) continue;
         clueCards++;
-        const pred = person.origHint.split('(')[0];
+        // Parsed, not split at '(': since 2026-11-07 hints may carry an amb_ prefix.
+        const { pred } = parseHint(person.origHint);
         if (ABSTRACT_PREDICATES.has(pred)) abstractCount++;
       }
       const share = clueCards === 0 ? 0 : abstractCount / clueCards;

@@ -41,7 +41,7 @@ describe('counting clue templates', () => {
       '#NAME:5 has no criminal neighbors',
     );
     expect(r('number_of_traits_in_unit(unit(row,3),innocent,2)')).toBe(
-      'There are exactly 2 innocents in row 3',
+      'There are exactly 2 innocents in row #R:3',
     );
     expect(r('number_of_traits_in_unit(unit(col,2),criminal,1)')).toBe(
       'There is only one criminal in column #C:2',
@@ -63,6 +63,27 @@ describe('counting clue templates', () => {
     );
     expect(r('min_number_of_traits_in_unit(unit(between,pair(0,3)),innocent,1)')).toBe(
       'There is at least one innocent #BETWEEN:pair(0,3)',
+    );
+  });
+  it('min_number_of_traits_in_unit over a neighborhood', () => {
+    expect(r('min_number_of_traits_in_unit(unit(neighbor,9),innocent,6)')).toBe(
+      '#NAME:9 has at least 6 innocent neighbors',
+    );
+  });
+  it('all_units_have_at_least_n_traits over neighbors', () => {
+    expect(r('all_units_have_at_least_n_traits(neighbor,criminal,1)')).toBe(
+      'Everyone has at least one criminal neighbor',
+    );
+    expect(r('all_units_have_at_least_n_traits(neighbor,criminal,2)')).toBe(
+      'Everyone has at least 2 criminal neighbors',
+    );
+  });
+  it('amb_ drops the first exactly/only', () => {
+    expect(r('amb_number_of_traits_in_unit(unit(neighbor,9),criminal,4)')).toBe(
+      '#NAME:9 has 4 criminal neighbors',
+    );
+    expect(r('amb_only_one_unit_has_exactly_n_traits(col,innocent,2)')).toBe(
+      'One column has exactly 2 innocents',
     );
   });
   it('max_number_of_traits_in_unit', () => {
@@ -94,7 +115,7 @@ describe('counting clue templates', () => {
   });
   it('is_not_only_trait_in_unit', () => {
     expect(r('is_not_only_trait_in_unit(unit(row,2),5,innocent)')).toBe(
-      '#NAME:5 is one of two or more innocents in row 2',
+      '#NAME:5 is one of two or more innocents in row #R:2',
     );
   });
   it('all_units_have_at_least_n_traits', () => {
@@ -130,7 +151,7 @@ describe('comparison clue templates', () => {
       '#NAME:3 has more criminal neighbors than #NAME:9',
     );
     expect(r('more_traits_in_unit_than_unit(unit(row,1),unit(row,4),innocent)')).toBe(
-      'There are more innocents in row 1 than row 4',
+      'There are more innocents in row #R:1 than row #R:4',
     );
     expect(r('more_traits_in_unit_than_unit(unit(col,1),unit(col,3),criminal)')).toBe(
       'There are more criminals in column #C:1 than column #C:3',
@@ -174,7 +195,7 @@ describe('comparison clue templates', () => {
       r('more_traits_in_unit_than_traits_in_unit(unit(neighbor,3),criminal,unit(neighbor,9),innocent)'),
     ).toBe('#NAME:3 has more criminal neighbors than #NAME:9 has innocent ones');
     expect(r('more_traits_in_unit_than_traits_in_unit(unit(row,1),innocent,unit(row,4),criminal)')).toBe(
-      'There are more innocents in row 1 than criminals in row 4',
+      'There are more innocents in row #R:1 than criminals in row #R:4',
     );
     expect(r('more_traits_in_unit_than_traits_in_unit(unit(col,1),criminal,unit(col,3),innocent)')).toBe(
       'There are more criminals in column #C:1 than innocents in column #C:3',
@@ -188,7 +209,7 @@ describe('comparison clue templates', () => {
       r('equal_traits_in_unit_and_traits_in_unit(unit(neighbor,3),criminal,unit(neighbor,9),innocent)'),
     ).toBe('#NAME:3 has as many criminal neighbors as #NAME:9 has innocent ones');
     expect(r('equal_traits_in_unit_and_traits_in_unit(unit(row,1),innocent,unit(row,4),criminal)')).toBe(
-      'There are as many innocents in row 1 as criminals in row 4',
+      'There are as many innocents in row #R:1 as criminals in row #R:4',
     );
     expect(r('equal_traits_in_unit_and_traits_in_unit(unit(col,1),criminal,unit(col,3),innocent)')).toBe(
       'There are as many criminals in column #C:1 as innocents in column #C:3',
@@ -210,22 +231,22 @@ describe('comparison clue templates', () => {
   });
   it('only_unit_has_exactly_n_traits', () => {
     expect(r('only_unit_has_exactly_n_traits(unit(row,2),innocent,3)')).toBe(
-      'Row 2 is the only row with exactly 3 innocents',
+      'Row #R:2 is the only row with exactly 3 innocents',
     );
     expect(r('only_unit_has_exactly_n_traits(unit(col,4),criminal,1)')).toBe(
       'Column #C:4 is the only column with exactly one criminal',
     );
-    // Ground truth (only_unit_has_exactly_n_traits, line 214) attests this neighbor-shaped
-    // clue: "NAME is the only one with exactly N criminal neighbor" — singular "neighbor"
-    // verbatim regardless of the count. The brief's step-1 test expected this shape to
-    // throw UnsupportedShapeError; ground truth wins per task instructions.
+    // The archive pluralizes by count: 2026-08-23 (1, singular), 2026-08-31 (2, plural).
     expect(r('only_unit_has_exactly_n_traits(unit(neighbor,4),criminal,2)')).toBe(
-      '#NAME:4 is the only one with exactly 2 criminal neighbor',
+      '#NAME:4 is the only one with exactly 2 criminal neighbors',
+    );
+    expect(r('only_unit_has_exactly_n_traits(unit(neighbor,3),criminal,1)')).toBe(
+      '#NAME:3 is the only one with exactly 1 criminal neighbor',
     );
   });
   it('only_unit_has_less_than_n_traits', () => {
     expect(r('only_unit_has_less_than_n_traits(unit(row,3),innocent,2)')).toBe(
-      'Row 3 is the only row with fewer than 2 innocents',
+      'Row #R:3 is the only row with fewer than 2 innocents',
     );
     expect(r('only_unit_has_less_than_n_traits(unit(col,2),criminal,1)')).toBe(
       'Column #C:2 is the only column with fewer than 1 criminal',
@@ -241,7 +262,7 @@ describe('comparison clue templates', () => {
   });
   it('only_unit_has_more_than_n_traits', () => {
     expect(r('only_unit_has_more_than_n_traits(unit(row,2),criminal,1)')).toBe(
-      'Row 2 is the only row with more than 1 criminal',
+      'Row #R:2 is the only row with more than 1 criminal',
     );
     expect(r('only_unit_has_more_than_n_traits(unit(col,3),innocent,2)')).toBe(
       'Column #C:3 is the only column with more than 2 innocents',
@@ -266,7 +287,7 @@ describe('comparison clue templates', () => {
       'Exactly 2 innocents #BETWEEN:pair(0,3) are neighboring #NAME:9',
     );
     expect(r('units_share_n_traits(unit(between,pair(0,3)),unit(row,2),innocent,0)')).toBe(
-      'No innocent #BETWEEN:pair(0,3) is in row 2',
+      'No innocent #BETWEEN:pair(0,3) is in row #R:2',
     );
     // Ground truth (units_share_n_traits, line 60) attests a distinct zero-count phrasing for
     // a neighbor target: "There are no innocents BTW who neighbor NAME" — not the generic
@@ -287,7 +308,7 @@ describe('comparison clue templates', () => {
       'An odd number of innocents #BETWEEN:pair(0,3) neighbor #NAME:9',
     );
     expect(r('units_share_odd_n_traits(unit(neighbor,9),unit(row,2),innocent)')).toBe(
-      'An odd number of innocents in row 2 neighbor #NAME:9',
+      'An odd number of innocents in row #R:2 neighbor #NAME:9',
     );
     expect(() => r('units_share_odd_n_traits(unit(row,1),unit(row,2),innocent)')).toThrow(
       UnsupportedShapeError,
@@ -305,7 +326,7 @@ describe('comparison clue templates', () => {
     ).toBe('Exactly 2 of the 5 criminals on the edges are #NAMES:9 neighbors');
     expect(
       r('unit_shares_n_out_of_n_traits_with_unit(unit(neighbor,5),unit(row,3),criminal,2,4)'),
-    ).toBe('Exactly 2 of the 4 criminals neighboring #NAME:5 are in row 3');
+    ).toBe('Exactly 2 of the 4 criminals neighboring #NAME:5 are in row #R:3');
     // Fix round 1, Finding 2: neighbor+neighbor pair with n!==1 uses a distinct "also
     // neighbor" construction, derived from real archive data (puzzles/2026-07-12.json).
     expect(
@@ -322,7 +343,7 @@ describe('adjacency and direction clue templates', () => {
   });
   it('max_number_of_traits_in_neighbors_in_unit', () => {
     expect(r('max_number_of_traits_in_neighbors_in_unit(unit(row,2),innocent,3)')).toBe(
-      'No one in row 2 has more than 3 innocent neighbors',
+      'No one in row #R:2 has more than 3 innocent neighbors',
     );
     expect(r('max_number_of_traits_in_neighbors_in_unit(unit(corner,void),innocent,1)')).toBe(
       'No one in the corners has more than one innocent neighbor',
@@ -338,7 +359,7 @@ describe('adjacency and direction clue templates', () => {
   });
   it('only_trait_in_unit_is_in_unit', () => {
     expect(r('only_trait_in_unit_is_in_unit(unit(row,2),unit(neighbor,9),criminal)')).toBe(
-      'The only criminal in row 2 is #NAMES:9 neighbor',
+      'The only criminal in row #R:2 is #NAMES:9 neighbor',
     );
     expect(
       r('only_trait_in_unit_is_in_unit(unit(between,pair(0,3)),unit(between,pair(4,7)),criminal)'),
@@ -354,7 +375,7 @@ describe('adjacency and direction clue templates', () => {
   });
   it('only_one_person_in_unit_has_exactly_n_trait_neighbors', () => {
     expect(r('only_one_person_in_unit_has_exactly_n_trait_neighbors(unit(row,2),innocent,3)')).toBe(
-      'Only one person in row 2 has exactly 3 innocent neighbors',
+      'Only one person in row #R:2 has exactly 3 innocent neighbors',
     );
     expect(
       r('only_one_person_in_unit_has_exactly_n_trait_neighbors(unit(corner,void),criminal,0)'),
@@ -365,7 +386,7 @@ describe('adjacency and direction clue templates', () => {
   });
   it('n_in_unit_have_trait_in_dir', () => {
     expect(r('n_in_unit_have_trait_in_dir(unit(profession,cook),criminal,1,0,1)')).toBe(
-      'Only one #PROF:cook has a criminal directly to the right of them',
+      'Only 1 #PROF:cook has a criminal directly to the right of them',
     );
     expect(r('n_in_unit_have_trait_in_dir(unit(corner,void),criminal,0,1,2)')).toBe(
       '2 persons in a corner have a criminal directly below them',
@@ -379,18 +400,11 @@ describe('adjacency and direction clue templates', () => {
   });
   it('n_t_in_unit_have_trait_in_dir', () => {
     expect(r('n_t_in_unit_have_trait_in_dir(unit(row,2),criminal,criminal,0,1,2)')).toBe(
-      'Exactly 2 criminals in row 2 have a criminal directly below them',
+      'Exactly 2 criminals in row #R:2 have a criminal directly below them',
     );
-    // Ground truth (docs/superpowers/specs/2026-08-29-clue-templates.txt,
-    // n_t_in_unit_have_trait_in_dir section) anonymizes numbers, but cross-referencing real
-    // archive occurrences shows 3 of 4 n=1 cases use "Only one X in UNIT has ..."
-    // (puzzles/2026-08-02.json col case, puzzles/2026-08-20.json and puzzles/2026-08-27.json
-    // row/col cases) while only 1 of 4 (puzzles/2026-07-21.json, the exact args used here)
-    // drops "Only". The brief's step-1 test expected the bare "One criminal ..." form (the
-    // minority variant); ground truth's dominant phrasing — also the convention used
-    // everywhere else in this file for n=1 subjects — wins per task instructions.
+    // n=1 is "Only 1 X in UNIT has …" — see the renderer for the archive count.
     expect(r('n_t_in_unit_have_trait_in_dir(unit(row,2),criminal,innocent,1,0,1)')).toBe(
-      'Only one criminal in row 2 has an innocent directly to the right of them',
+      'Only 1 criminal in row #R:2 has an innocent directly to the right of them',
     );
   });
   it('n_professions_have_trait_in_dir', () => {
