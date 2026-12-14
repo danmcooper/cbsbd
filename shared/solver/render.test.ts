@@ -65,6 +65,11 @@ describe('counting clue templates', () => {
       'There is at least one innocent #BETWEEN:pair(0,3)',
     );
   });
+  it('max_number_of_traits_in_unit', () => {
+    expect(r('max_number_of_traits_in_unit(unit(col,4),innocent,2)')).toBe(
+      'There are up to 2 innocents in column #C:4',
+    );
+  });
   it('odd_number_of_traits_in_unit', () => {
     expect(r('odd_number_of_traits_in_unit(unit(neighbor,12),innocent)')).toBe(
       "There's an odd number of innocents neighboring #NAME:12",

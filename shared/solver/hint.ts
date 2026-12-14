@@ -43,6 +43,7 @@ export const ARG_KINDS: Record<string, ArgKind[]> = {
   number_of_traits: [T, N],
   number_of_traits_in_unit: [U, T, N],
   min_number_of_traits_in_unit: [U, T, N],
+  max_number_of_traits_in_unit: [U, T, N],
   max_number_of_traits_in_neighbors_in_unit: [U, T, N],
   min_number_of_traits_in_neighbors_in_unit: [U, T, N],
   odd_number_of_traits_in_unit: [U, T],

@@ -193,6 +193,14 @@ export const RENDERERS: Record<string, (a: HintArg[], o: RenderOptions) => strin
     return `${verb} at least ${bareQuantity(n, t)} ${where(argUnit(a, 0))}`;
   },
 
+  // The source words it "up to", first seen on 2026-12-09.
+  max_number_of_traits_in_unit: (a) => {
+    const t = argTrait(a, 1);
+    const n = argNum(a, 2);
+    const verb = n === 1 ? 'There is' : 'There are';
+    return `${verb} up to ${bareQuantity(n, t)} ${where(argUnit(a, 0))}`;
+  },
+
   odd_number_of_traits_in_unit: (a) => {
     const u = argUnit(a, 0);
     const t = argTrait(a, 1);

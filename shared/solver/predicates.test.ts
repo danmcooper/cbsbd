@@ -71,6 +71,11 @@ describe('counting predicates', () => {
     expect(ok('min_number_of_traits_in_unit(unit(row,1),criminal,1)')).toBe(true);
     expect(ok('min_number_of_traits_in_unit(unit(row,1),criminal,3)')).toBe(false);
   });
+  it('max_number_of_traits_in_unit is <=', () => {
+    expect(ok('max_number_of_traits_in_unit(unit(row,1),criminal,2)')).toBe(true);
+    expect(ok('max_number_of_traits_in_unit(unit(row,1),criminal,3)')).toBe(true);
+    expect(ok('max_number_of_traits_in_unit(unit(row,1),criminal,1)')).toBe(false);
+  });
   it('odd_number_of_traits_in_unit', () => {
     expect(ok('odd_number_of_traits_in_unit(unit(row,1),criminal)')).toBe(false);
     expect(ok('odd_number_of_traits_in_unit(unit(row,2),criminal)')).toBe(true);

@@ -105,6 +105,17 @@ export const CLUE_BUILDERS: Record<string, ClueBuilder> = {
     };
   },
 
+  max_number_of_traits_in_unit: (c, t, u) => {
+    const mem = c.members(u);
+    const n = c.count(mem, t);
+    // "up to all of them" says nothing.
+    if (n >= mem.length) return null;
+    return {
+      pred: 'max_number_of_traits_in_unit',
+      args: [unit(u), trait(t), num(n + Math.floor(c.rng() * (mem.length - n)))],
+    };
+  },
+
   odd_number_of_traits_in_unit: (c, t, u) =>
     c.count(c.members(u), t) % 2 === 1
       ? { pred: 'odd_number_of_traits_in_unit', args: [unit(u), trait(t)] }

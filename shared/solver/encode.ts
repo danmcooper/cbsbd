@@ -47,6 +47,7 @@ export const SUPPORTED: ReadonlySet<string> = new Set([
   'number_of_traits',
   'number_of_traits_in_unit',
   'min_number_of_traits_in_unit',
+  'max_number_of_traits_in_unit',
   'odd_number_of_traits_in_unit',
   'is_one_of_n_traits_in_unit',
   'is_not_only_trait_in_unit',
@@ -173,6 +174,10 @@ function encodeHint(cnf: Cnf, board: Board, shape: Shape, vars: number[], hint: 
 
     case 'min_number_of_traits_in_unit':
       atLeast(cnf, litsOf(members(argUnit(a, 0)), argTrait(a, 1)), argNum(a, 2));
+      return;
+
+    case 'max_number_of_traits_in_unit':
+      atMost(cnf, litsOf(members(argUnit(a, 0)), argTrait(a, 1)), argNum(a, 2));
       return;
 
     case 'odd_number_of_traits_in_unit':

@@ -206,6 +206,8 @@ export const EVALUATORS: Record<string, (b: Board, a: HintArg[]) => boolean> = {
 
   min_number_of_traits_in_unit: (b, a) => cnt(b, a, 0, argTrait(a, 1)) >= argNum(a, 2),
 
+  max_number_of_traits_in_unit: (b, a) => cnt(b, a, 0, argTrait(a, 1)) <= argNum(a, 2),
+
   odd_number_of_traits_in_unit: (b, a) => cnt(b, a, 0, argTrait(a, 1)) % 2 === 1,
 
   is_one_of_n_traits_in_unit: (b, a) => {
