@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-15",
+    "slug": "2026-12-15",
+    "variant": "real",
+    "id": "dcd17ceb020c",
+    "difficulty": "Medium",
+    "title": "Joy to the world, the criminals have come",
+    "width": 4,
+    "height": 5
+  },
+  {
+    "date": "2026-12-15",
+    "slug": "2026-12-15-dan",
+    "variant": "dan",
+    "id": "e8c745661e0e",
+    "difficulty": "Tricky",
+    "title": "The Stairwell Census",
+    "width": 4,
+    "height": 4
+  },
+  {
     "date": "2026-12-14",
     "slug": "2026-12-14",
     "variant": "real",
