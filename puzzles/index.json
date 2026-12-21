@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-21",
+    "slug": "2026-12-21",
+    "variant": "real",
+    "id": "96f0f0d7e8e0",
+    "difficulty": "Easy",
+    "title": "The criminals have no hard feelings",
+    "width": 4,
+    "height": 5
+  },
+  {
+    "date": "2026-12-21",
+    "slug": "2026-12-21-dan",
+    "variant": "dan",
+    "id": "2899821ca34b",
+    "difficulty": "Tricky",
+    "title": "A Quiet Morning at the Depot",
+    "width": 3,
+    "height": 4
+  },
+  {
     "date": "2026-12-20",
     "slug": "2026-12-20",
     "variant": "real",
