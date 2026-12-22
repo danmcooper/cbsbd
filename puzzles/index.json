@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-22",
+    "slug": "2026-12-22",
+    "variant": "real",
+    "id": "8a71286b5a08",
+    "difficulty": "Medium",
+    "title": "Some criminals got a heart of ice",
+    "width": 4,
+    "height": 5
+  },
+  {
+    "date": "2026-12-22",
+    "slug": "2026-12-22-dan",
+    "variant": "dan",
+    "id": "80fdde7ab9a1",
+    "difficulty": "Tricky",
+    "title": "The Corner Table Knows",
+    "width": 4,
+    "height": 4
+  },
+  {
     "date": "2026-12-21",
     "slug": "2026-12-21",
     "variant": "real",
