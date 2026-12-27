@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-27",
+    "slug": "2026-12-27",
+    "variant": "real",
+    "id": "908d74939076",
+    "difficulty": "Hard",
+    "title": "The criminals had to work the whole day",
+    "width": 4,
+    "height": 5
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "2026-12-27-dan",
+    "variant": "dan",
+    "id": "e7391b6bc71a",
+    "difficulty": "Medium",
+    "title": "Sunday Inventory",
+    "width": 6,
+    "height": 6
+  },
+  {
     "date": "2026-12-26",
     "slug": "2026-12-26",
     "variant": "real",
