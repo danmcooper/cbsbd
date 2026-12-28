@@ -1,0 +1,349 @@
+{
+  "formatVersion": 1,
+  "id": "7cfc55be9771",
+  "date": "2026-12-28",
+  "title": "Names Called at Dawn",
+  "difficulty": "Tricky",
+  "width": 3,
+  "height": 4,
+  "initialReveals": [
+    0
+  ],
+  "source": "generated",
+  "variant": "dan",
+  "people": [
+    {
+      "name": "Bram",
+      "profession": "coder",
+      "gender": "male",
+      "criminal": false,
+      "clue": "Both criminals in row #R:2 are connected",
+      "origHint": "both_traits_are_neighbors_in_unit(unit(row,2),criminal)",
+      "paths": [],
+      "face": "👨‍💻"
+    },
+    {
+      "name": "Elin",
+      "profession": "singer",
+      "gender": "female",
+      "criminal": true,
+      "clue": "#NAME:3 is a criminal",
+      "origHint": "has_trait(3,criminal)",
+      "paths": [
+        [
+          2
+        ]
+      ],
+      "face": "👩‍🎤"
+    },
+    {
+      "name": "Greta",
+      "profession": "mechanic",
+      "gender": "female",
+      "criminal": true,
+      "clue": "Only 1 criminal in row #R:1 has a criminal directly to the right of them",
+      "origHint": "n_t_in_unit_have_trait_in_dir(unit(row,1),criminal,criminal,1,0,1)",
+      "paths": [
+        [
+          4
+        ]
+      ],
+      "face": "👩‍🔧"
+    },
+    {
+      "name": "Hugo",
+      "profession": "judge",
+      "gender": "male",
+      "criminal": true,
+      "clue": "Exactly 3 criminals #BETWEEN:pair(1,10) are neighboring #NAME:6",
+      "origHint": "units_share_n_traits(unit(between,pair(1,10)),unit(neighbor,6),criminal,3)",
+      "paths": [
+        [
+          1
+        ]
+      ],
+      "face": "👨‍⚖️"
+    },
+    {
+      "name": "Janko",
+      "profession": "mechanic",
+      "gender": "male",
+      "criminal": true,
+      "clue": "#NAME:2 is one of 2 criminals #BETWEEN:pair(2,11)",
+      "origHint": "is_one_of_n_traits_in_unit(unit(between,pair(2,11)),2,criminal,2)",
+      "paths": [
+        [
+          0
+        ]
+      ],
+      "face": "👨‍🔧"
+    },
+    {
+      "name": "Kira",
+      "profession": "pilot",
+      "gender": "female",
+      "criminal": false,
+      "clue": "#NAME:7 has exactly 2 innocent neighbors",
+      "origHint": "number_of_traits_in_unit(unit(neighbor,7),innocent,2)",
+      "paths": [
+        [
+          0,
+          1
+        ]
+      ],
+      "face": "👩‍✈️"
+    },
+    {
+      "name": "Mira",
+      "profession": "farmer",
+      "gender": "female",
+      "criminal": true,
+      "clue": "My shift had already ended.",
+      "origHint": null,
+      "paths": [
+        [
+          5,
+          10
+        ]
+      ],
+      "face": "👩‍🌾"
+    },
+    {
+      "name": "Rafael",
+      "profession": "judge",
+      "gender": "male",
+      "criminal": true,
+      "clue": "Nothing to report from where I stood.",
+      "origHint": null,
+      "paths": [
+        [
+          3
+        ]
+      ],
+      "face": "👨‍⚖️"
+    },
+    {
+      "name": "Suri",
+      "profession": "pilot",
+      "gender": "female",
+      "criminal": true,
+      "clue": "Ask someone with a better view.",
+      "origHint": null,
+      "paths": [
+        [
+          5,
+          10
+        ]
+      ],
+      "face": "👩‍✈️"
+    },
+    {
+      "name": "Tomas",
+      "profession": "coder",
+      "gender": "male",
+      "criminal": true,
+      "clue": "I would rather not guess.",
+      "origHint": null,
+      "paths": [
+        [
+          4,
+          5
+        ]
+      ],
+      "face": "👨‍💻"
+    },
+    {
+      "name": "Ulrich",
+      "profession": "singer",
+      "gender": "male",
+      "criminal": true,
+      "clue": "There is only one innocent #BETWEEN:pair(9,11)",
+      "origHint": "number_of_traits_in_unit(unit(between,pair(9,11)),innocent,1)",
+      "paths": [
+        [
+          4,
+          5
+        ]
+      ],
+      "face": "👨‍🎤"
+    },
+    {
+      "name": "Yara",
+      "profession": "farmer",
+      "gender": "female",
+      "criminal": false,
+      "clue": "It was too loud to notice anything.",
+      "origHint": null,
+      "paths": [
+        [
+          9,
+          10
+        ]
+      ],
+      "face": "👩‍🌾"
+    }
+  ],
+  "hints": [
+    {
+      "flipped": [
+        2
+      ],
+      "clues": [
+        2
+      ],
+      "reveals": [
+        0,
+        1
+      ]
+    },
+    {
+      "flipped": [
+        4
+      ],
+      "clues": [
+        4
+      ],
+      "reveals": [
+        2
+      ]
+    },
+    {
+      "flipped": [
+        1
+      ],
+      "clues": [
+        1
+      ],
+      "reveals": [
+        3
+      ]
+    },
+    {
+      "flipped": [
+        0
+      ],
+      "clues": [
+        0
+      ],
+      "reveals": [
+        4
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1
+      ],
+      "clues": [
+        0,
+        1
+      ],
+      "reveals": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "flipped": [
+        5,
+        10
+      ],
+      "clues": [
+        5,
+        10
+      ],
+      "reveals": [
+        3,
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "flipped": [
+        3
+      ],
+      "clues": [
+        3
+      ],
+      "reveals": [
+        4,
+        7,
+        10
+      ]
+    },
+    {
+      "flipped": [
+        4,
+        5
+      ],
+      "clues": [
+        4,
+        5
+      ],
+      "reveals": [
+        2,
+        3,
+        6,
+        9,
+        10
+      ]
+    },
+    {
+      "flipped": [
+        9,
+        10
+      ],
+      "clues": [
+        10
+      ],
+      "reveals": [
+        11
+      ]
+    },
+    {
+      "flipped": [
+        5,
+        11
+      ],
+      "clues": [
+        5
+      ],
+      "reveals": [
+        3,
+        4,
+        6,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "flipped": [
+        4,
+        8
+      ],
+      "clues": [
+        4
+      ],
+      "reveals": [
+        2,
+        5,
+        11
+      ]
+    },
+    {
+      "flipped": [
+        10,
+        11
+      ],
+      "clues": [
+        10
+      ],
+      "reveals": [
+        9
+      ]
+    }
+  ]
+}

@@ -1,0 +1,794 @@
+{
+  "formatVersion": 1,
+  "id": "f9e67c25a03b",
+  "date": "2026-12-28",
+  "title": "One criminal is an optimist above others",
+  "difficulty": "Easy",
+  "width": 4,
+  "height": 5,
+  "initialReveals": [
+    0
+  ],
+  "source": "cluesbysam.com",
+  "people": [
+    {
+      "name": "chuck",
+      "profession": "singer",
+      "gender": "male",
+      "criminal": false,
+      "clue": "Both criminals #BETWEEN:pair(0,12) are connected",
+      "origHint": "both_traits_are_neighbors_in_unit(unit(between,pair(0,12)),criminal)",
+      "paths": [],
+      "face": null
+    },
+    {
+      "name": "donna",
+      "profession": "singer",
+      "gender": "female",
+      "criminal": true,
+      "clue": "Exactly 1 criminal #BETWEEN:pair(1,17) is neighboring #NAME:18",
+      "origHint": "units_share_n_traits(unit(between,pair(1,17)),unit(neighbor,18),criminal,1)",
+      "paths": [
+        [
+          0,
+          8,
+          6
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "elsa",
+      "profession": "singer",
+      "gender": "female",
+      "criminal": false,
+      "clue": "Each row has at least 2 criminals",
+      "origHint": "all_units_have_at_least_n_traits(row,criminal,2)",
+      "paths": [
+        [
+          0,
+          8,
+          6,
+          1,
+          9,
+          16,
+          10
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "freya",
+      "profession": "cook",
+      "gender": "female",
+      "criminal": true,
+      "clue": "#NAME:15 is one of 10 criminals on the edges",
+      "origHint": "is_one_of_n_traits_in_unit(unit(edge,void),15,criminal,10)",
+      "paths": [
+        [
+          0,
+          8,
+          6,
+          1,
+          9,
+          16,
+          10,
+          2
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "gemma",
+      "profession": "singer",
+      "gender": "female",
+      "criminal": true,
+      "clue": "I hope next year we won't get caught stealing the millions.",
+      "origHint": null,
+      "paths": [
+        [
+          0,
+          8,
+          6,
+          1,
+          9,
+          16,
+          10,
+          2,
+          3,
+          15,
+          7
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "ike",
+      "profession": "cook",
+      "gender": "male",
+      "criminal": true,
+      "clue": "Next year I'm going to steal millions!",
+      "origHint": null,
+      "paths": [
+        [
+          0,
+          8
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "janet",
+      "profession": "cook",
+      "gender": "female",
+      "criminal": true,
+      "clue": "#NAME:1 is one of 4 criminals in column #C:2",
+      "origHint": "is_one_of_n_traits_in_unit(unit(col,2),1,criminal,4)",
+      "paths": [
+        [
+          0,
+          8
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "keith",
+      "profession": "cook",
+      "gender": "male",
+      "criminal": true,
+      "clue": "There's an equal number of innocents in rows 2 and 3",
+      "origHint": "equal_number_of_traits_in_units(unit(row,2),unit(row,3),innocent)",
+      "paths": [
+        [
+          0,
+          8,
+          6,
+          1,
+          9,
+          16,
+          10,
+          2,
+          3,
+          15
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "lisa",
+      "profession": "builder",
+      "gender": "female",
+      "criminal": true,
+      "clue": "#NAME:1 and #NAME:10 have no innocent neighbors in common",
+      "origHint": "units_share_n_traits(unit(neighbor,1),unit(neighbor,10),innocent,0)",
+      "paths": [
+        [
+          0
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "noah",
+      "profession": "builder",
+      "gender": "male",
+      "criminal": true,
+      "clue": "Column #C:1 is the only column with exactly 3 criminals",
+      "origHint": "only_unit_has_exactly_n_traits(unit(col,1),criminal,3)",
+      "paths": [
+        [
+          0,
+          8,
+          6,
+          1
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "ollie",
+      "profession": "mech",
+      "gender": "male",
+      "criminal": true,
+      "clue": "There are 2 innocents #BETWEEN:pair(0,2)",
+      "origHint": "amb_number_of_traits_in_unit(unit(between,pair(0,2)),innocent,2)",
+      "paths": [
+        [
+          0,
+          8,
+          6,
+          1,
+          9,
+          16
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "peter",
+      "profession": "mech",
+      "gender": "male",
+      "criminal": true,
+      "clue": "I hope we don't come off as too greedy.",
+      "origHint": null,
+      "paths": [
+        [
+          0,
+          8,
+          6,
+          1,
+          9,
+          16,
+          10,
+          2,
+          3,
+          15
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "ronda",
+      "profession": "builder",
+      "gender": "female",
+      "criminal": false,
+      "clue": "Only one row has fewer than 3 criminals",
+      "origHint": "only_one_unit_has_less_than_n_traits(row,criminal,3)",
+      "paths": [
+        [
+          0,
+          8,
+          6,
+          1,
+          9,
+          16,
+          10,
+          2,
+          3,
+          15,
+          7
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "salil",
+      "profession": "scientist",
+      "gender": "male",
+      "criminal": true,
+      "clue": "I hope next year we'll manage to steal at least something...",
+      "origHint": null,
+      "paths": [
+        [
+          0,
+          8,
+          6,
+          1,
+          9,
+          16,
+          10,
+          2,
+          3,
+          15,
+          7,
+          12
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "tilly",
+      "profession": "mech",
+      "gender": "female",
+      "criminal": true,
+      "clue": "Next year I'm going to steal BILLIONS!",
+      "origHint": null,
+      "paths": [
+        [
+          0,
+          8,
+          6,
+          1,
+          9,
+          16
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "uma",
+      "profession": "mech",
+      "gender": "female",
+      "criminal": true,
+      "clue": "There is one innocent in row #R:5",
+      "origHint": "amb_number_of_traits_in_unit(unit(row,5),innocent,1)",
+      "paths": [
+        [
+          0,
+          8,
+          6,
+          1,
+          9,
+          16,
+          10,
+          2,
+          3
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "vlad",
+      "profession": "builder",
+      "gender": "male",
+      "criminal": true,
+      "clue": "There are exactly 0 innocents #BETWEEN:pair(6,14)",
+      "origHint": "number_of_traits_in_unit(unit(between,pair(6,14)),innocent,0)",
+      "paths": [
+        [
+          0,
+          8,
+          6,
+          1,
+          9
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "wyatt",
+      "profession": "scientist",
+      "gender": "male",
+      "criminal": false,
+      "clue": "I like #NAMES:14 ambition, but I still hope the plan fails.",
+      "origHint": null,
+      "paths": [
+        [
+          0,
+          8,
+          6,
+          1,
+          9,
+          16,
+          10,
+          2,
+          3,
+          15,
+          7,
+          12
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "yasmin",
+      "profession": "scientist",
+      "gender": "female",
+      "criminal": true,
+      "clue": "I said the same thing last year.",
+      "origHint": null,
+      "paths": [
+        [
+          0,
+          8,
+          6,
+          1,
+          9,
+          16,
+          10
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "zed",
+      "profession": "scientist",
+      "gender": "male",
+      "criminal": true,
+      "clue": "I bet next year will be just the same as this year and every year before it.",
+      "origHint": null,
+      "paths": [
+        [
+          0,
+          8,
+          6,
+          1,
+          9,
+          16,
+          10,
+          2,
+          3,
+          15,
+          7,
+          12
+        ]
+      ],
+      "face": null
+    }
+  ],
+  "hints": [
+    {
+      "flipped": [
+        0
+      ],
+      "clues": [
+        0
+      ],
+      "reveals": [
+        8
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        8
+      ],
+      "clues": [
+        8
+      ],
+      "reveals": [
+        5,
+        6
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        5,
+        6,
+        8
+      ],
+      "clues": [
+        6
+      ],
+      "reveals": [
+        1
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        5,
+        6,
+        8
+      ],
+      "clues": [
+        6,
+        1
+      ],
+      "reveals": [
+        9
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        5,
+        6,
+        8,
+        9
+      ],
+      "clues": [
+        0,
+        9
+      ],
+      "reveals": [
+        16
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        5,
+        6,
+        8,
+        9,
+        16
+      ],
+      "clues": [
+        16
+      ],
+      "reveals": [
+        10,
+        14
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        5,
+        6,
+        8,
+        9,
+        10,
+        14,
+        16
+      ],
+      "clues": [
+        10
+      ],
+      "reveals": [
+        2
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        8,
+        9,
+        10,
+        14,
+        16
+      ],
+      "clues": [
+        9
+      ],
+      "reveals": [
+        18
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        8,
+        9,
+        10,
+        14,
+        16,
+        18
+      ],
+      "clues": [
+        2
+      ],
+      "reveals": [
+        3
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        10,
+        14,
+        16,
+        18
+      ],
+      "clues": [
+        3
+      ],
+      "reveals": [
+        15
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        10,
+        14,
+        15,
+        16,
+        18
+      ],
+      "clues": [
+        0,
+        3,
+        15
+      ],
+      "reveals": [
+        11,
+        7
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        18
+      ],
+      "clues": [
+        7
+      ],
+      "reveals": [
+        4
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        14,
+        15,
+        16,
+        18
+      ],
+      "clues": [
+        0
+      ],
+      "reveals": [
+        12
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        18
+      ],
+      "clues": [
+        0
+      ],
+      "reveals": [
+        4
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        18
+      ],
+      "clues": [
+        7
+      ],
+      "reveals": [
+        11
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        18
+      ],
+      "clues": [
+        12
+      ],
+      "reveals": [
+        13
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18
+      ],
+      "clues": [
+        6
+      ],
+      "reveals": [
+        17
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "clues": [
+        3
+      ],
+      "reveals": [
+        19
+      ]
+    }
+  ]
+}

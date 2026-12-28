@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-28",
+    "slug": "2026-12-28",
+    "variant": "real",
+    "id": "f9e67c25a03b",
+    "difficulty": "Easy",
+    "title": "One criminal is an optimist above others",
+    "width": 4,
+    "height": 5
+  },
+  {
+    "date": "2026-12-28",
+    "slug": "2026-12-28-dan",
+    "variant": "dan",
+    "id": "7cfc55be9771",
+    "difficulty": "Tricky",
+    "title": "Names Called at Dawn",
+    "width": 3,
+    "height": 4
+  },
+  {
     "date": "2026-12-27",
     "slug": "2026-12-27",
     "variant": "real",
