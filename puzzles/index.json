@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-29",
+    "slug": "2026-12-29",
+    "variant": "real",
+    "id": "db879d9ab626",
+    "difficulty": "Medium",
+    "title": "The criminals are suggestible",
+    "width": 4,
+    "height": 5
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "2026-12-29-dan",
+    "variant": "dan",
+    "id": "04d95dc20461",
+    "difficulty": "Medium",
+    "title": "Whose Coat Is on the Hook",
+    "width": 4,
+    "height": 4
+  },
+  {
     "date": "2026-12-28",
     "slug": "2026-12-28",
     "variant": "real",
