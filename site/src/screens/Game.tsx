@@ -189,9 +189,19 @@ function useFitBoard(cols: number): {
   };
 }
 
+/** The source's daily for date D goes live at 9pm Pacific on D-1, so it is the Pacific date three hours on. */
+export function liveSourceDate(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(
+    new Date(now.getTime() + 3 * 60 * 60 * 1000),
+  );
+}
+
 function shareOf(puzzle: Puzzle, slug: string): { tag: string; link: string } {
+  const { origin, pathname } = window.location;
   if (!puzzle.variant) {
-    return { tag: "#CluesBySam", link: "https://cluesbysam.com" };
+    const link =
+      puzzle.date >= liveSourceDate() ? "https://cluesbysam.com" : `${origin}${pathname}#/play/${slug}`;
+    return { tag: "#CluesBySam", link };
   }
   // Every generated variant is Dan's, so they share the tag; each is a
   // different puzzle at a different address, so each links to its own.
@@ -200,7 +210,6 @@ function shareOf(puzzle: Puzzle, slug: string): { tag: string; link: string } {
   // date and the variant. Those agree for a dated puzzle and do not for a
   // one-off, which has a name instead of a date — `10x10` would have shared a
   // link to whatever `2026-09-02-dan` happens to be.
-  const { origin, pathname } = window.location;
   return { tag: "#CluesBySamByDan", link: `${origin}${pathname}#/play/${slug}` };
 }
 

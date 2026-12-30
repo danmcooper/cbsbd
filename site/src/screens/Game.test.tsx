@@ -2,7 +2,7 @@
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import Game from './Game';
+import Game, { liveSourceDate } from './Game';
 
 const puzzle = {
   formatVersion: 1,
@@ -297,6 +297,7 @@ describe('results popup', () => {
 
   it('Copy Text puts the emoji summary on the clipboard and Close dismisses', async () => {
     const user = await solveWithOneWrong();
+    vi.setSystemTime(new Date('2026-07-07T12:00:00-07:00'));
     // userEvent installs its own clipboard stub; spy on it after setup.
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
     await user.click(screen.getByRole('button', { name: /copy text/i }));
@@ -310,6 +311,16 @@ describe('results popup', () => {
     // Reopenable via the results button next to the solved banner.
     await user.click(screen.getByRole('button', { name: /results/i }));
     expect(screen.getByRole('dialog')).toBeTruthy();
+  });
+
+  it('links a real puzzle to this site once the source has moved on to the next one', async () => {
+    const user = await solveWithOneWrong();
+    vi.setSystemTime(new Date('2026-07-07T21:00:00-07:00'));
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
+    await user.click(screen.getByRole('button', { name: /copy text/i }));
+    expect(String(writeText.mock.calls[0]?.[0])).toMatch(
+      /^I solved the daily #CluesBySam, .*\nhttp:\/\/localhost:3000\/#\/play\/2026-07-07$/s,
+    );
   });
 
   // A Dan puzzle is not the daily anyone else solved, so the share text points
@@ -364,6 +375,15 @@ describe('results popup', () => {
     expect(String(writeText.mock.calls[0]?.[0])).toContain('http://localhost:3000/#/play/10x10');
   });
 
+});
+
+describe('liveSourceDate', () => {
+  it('rolls over to the next date at 9pm Pacific', () => {
+    expect(liveSourceDate(new Date('2026-07-07T20:59:00-07:00'))).toBe('2026-07-07');
+    expect(liveSourceDate(new Date('2026-07-07T21:00:00-07:00'))).toBe('2026-07-08');
+    expect(liveSourceDate(new Date('2026-12-14T21:00:00-08:00'))).toBe('2026-12-15');
+    expect(liveSourceDate(new Date('2026-12-14T20:59:00-08:00'))).toBe('2026-12-14');
+  });
 });
 
 describe('revisiting a completed puzzle', () => {
