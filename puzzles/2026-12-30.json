@@ -1,0 +1,765 @@
+{
+  "formatVersion": 1,
+  "id": "03b03241125e",
+  "date": "2026-12-30",
+  "title": "The criminals are seasoned cowboys",
+  "difficulty": "Medium",
+  "width": 4,
+  "height": 5,
+  "initialReveals": [
+    1
+  ],
+  "source": "cluesbysam.com",
+  "people": [
+    {
+      "name": "ben",
+      "profession": "cook",
+      "gender": "male",
+      "criminal": true,
+      "clue": "There are exactly 2 innocents #BETWEEN:pair(10,14)",
+      "origHint": "number_of_traits_in_unit(unit(between,pair(10,14)),innocent,2)",
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17,
+          3,
+          2
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "claire",
+      "profession": "builder",
+      "gender": "female",
+      "criminal": false,
+      "clue": "Exactly 1 innocent #BETWEEN:pair(6,18) is in row #R:4",
+      "origHint": "units_share_n_traits(unit(between,pair(6,18)),unit(row,4),innocent,1)",
+      "paths": [],
+      "face": null
+    },
+    {
+      "name": "debra",
+      "profession": "sleuth",
+      "gender": "female",
+      "criminal": false,
+      "clue": "Row #R:5 is the only row with exactly 3 innocents",
+      "origHint": "only_unit_has_exactly_n_traits(unit(row,5),innocent,3)",
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17,
+          3
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "frida",
+      "profession": "sleuth",
+      "gender": "female",
+      "criminal": true,
+      "clue": "#NAME:2 is one of #NAMES:7 3 innocent neighbors",
+      "origHint": "is_one_of_n_traits_in_unit(unit(neighbor,7),2,innocent,3)",
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "gabe",
+      "profession": "cook",
+      "gender": "male",
+      "criminal": false,
+      "clue": "I bet this isn't the first rodeo you criminals got caught at.",
+      "origHint": null,
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17,
+          19,
+          3,
+          2,
+          0,
+          10,
+          8,
+          5
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "isaac",
+      "profession": "builder",
+      "gender": "male",
+      "criminal": false,
+      "clue": "#NAME:14 has at least 5 criminal neighbors",
+      "origHint": "min_number_of_traits_in_unit(unit(neighbor,14),criminal,5)",
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17,
+          19,
+          3,
+          2,
+          0,
+          10,
+          8
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "jerry",
+      "profession": "scientist",
+      "gender": "male",
+      "criminal": false,
+      "clue": "I've actually never been to a rodeo.",
+      "origHint": null,
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17,
+          3,
+          2,
+          0,
+          10
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "kumar",
+      "profession": "sleuth",
+      "gender": "male",
+      "criminal": false,
+      "clue": "I feel like I've seen this rodeo before...",
+      "origHint": null,
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17,
+          19,
+          3,
+          2,
+          0,
+          10,
+          8,
+          5
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "luigi",
+      "profession": "doctor",
+      "gender": "male",
+      "criminal": false,
+      "clue": "Only 1 person in a corner has a criminal directly above them",
+      "origHint": "n_in_unit_have_trait_in_dir(unit(corner,void),criminal,0,-1,1)",
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17,
+          19,
+          3,
+          2,
+          0,
+          10
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "martin",
+      "profession": "scientist",
+      "gender": "male",
+      "criminal": true,
+      "clue": "There are exactly 3 innocents #BETWEEN:pair(1,17)",
+      "origHint": "number_of_traits_in_unit(unit(between,pair(1,17)),innocent,3)",
+      "paths": [
+        [
+          1,
+          14
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "nick",
+      "profession": "judge",
+      "gender": "male",
+      "criminal": false,
+      "clue": "Only one column has more than 4 innocents",
+      "origHint": "only_one_unit_has_more_than_n_traits(col,innocent,4)",
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17,
+          3,
+          2,
+          0
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "olive",
+      "profession": "judge",
+      "gender": "female",
+      "criminal": true,
+      "clue": "Hey, I've also been to a rodeo before!",
+      "origHint": null,
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17,
+          3,
+          2,
+          0,
+          10
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "quita",
+      "profession": "doctor",
+      "gender": "female",
+      "criminal": false,
+      "clue": "Does it count if you're just watching the rodeo?",
+      "origHint": null,
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17,
+          19,
+          3,
+          2,
+          0,
+          10,
+          8,
+          5
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "ronda",
+      "profession": "scientist",
+      "gender": "female",
+      "criminal": true,
+      "clue": "This isn't even the first rodeo I steal from!",
+      "origHint": null,
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17,
+          19,
+          3,
+          2,
+          0,
+          10,
+          8
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "stan",
+      "profession": "guard",
+      "gender": "male",
+      "criminal": false,
+      "clue": "Both criminals #BETWEEN:pair(1,13) are connected",
+      "origHint": "both_traits_are_neighbors_in_unit(unit(between,pair(1,13)),criminal)",
+      "paths": [
+        [
+          1
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "taylor",
+      "profession": "guard",
+      "gender": "female",
+      "criminal": true,
+      "clue": "I've stolen from tons of rodeos! More than anyone!",
+      "origHint": null,
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17,
+          19,
+          3,
+          2,
+          0,
+          10,
+          8,
+          5
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "umar",
+      "profession": "doctor",
+      "gender": "male",
+      "criminal": false,
+      "clue": "I can see it's not your first rodeo.",
+      "origHint": null,
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17,
+          3,
+          2
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "wilma",
+      "profession": "farmer",
+      "gender": "female",
+      "criminal": false,
+      "clue": "Exactly 2 of the 4 criminals #BETWEEN:pair(3,19) are #NAMES:10 neighbors",
+      "origHint": "unit_shares_n_out_of_n_traits_with_unit(unit(between,pair(3,19)),unit(neighbor,10),criminal,2,4)",
+      "paths": [
+        [
+          1,
+          14,
+          9
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "xena",
+      "profession": "farmer",
+      "gender": "female",
+      "criminal": false,
+      "clue": "You've done this before, haven't you?",
+      "origHint": null,
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17,
+          3,
+          2
+        ]
+      ],
+      "face": null
+    },
+    {
+      "name": "zara",
+      "profession": "guard",
+      "gender": "female",
+      "criminal": true,
+      "clue": "Each row has at least 2 innocents",
+      "origHint": "all_units_have_at_least_n_traits(row,innocent,2)",
+      "paths": [
+        [
+          1,
+          14,
+          9,
+          17
+        ]
+      ],
+      "face": null
+    }
+  ],
+  "hints": [
+    {
+      "flipped": [
+        1
+      ],
+      "clues": [
+        1
+      ],
+      "reveals": [
+        14
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        14
+      ],
+      "clues": [
+        14
+      ],
+      "reveals": [
+        9
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        14,
+        9
+      ],
+      "clues": [
+        14,
+        9
+      ],
+      "reveals": [
+        17
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        17,
+        14,
+        9
+      ],
+      "clues": [
+        17
+      ],
+      "reveals": [
+        19,
+        3
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        3,
+        9,
+        14,
+        17,
+        19
+      ],
+      "clues": [
+        3
+      ],
+      "reveals": [
+        2
+      ]
+    },
+    {
+      "flipped": [
+        1,
+        2,
+        3,
+        9,
+        14,
+        17,
+        19
+      ],
+      "clues": [
+        2
+      ],
+      "reveals": [
+        0,
+        16,
+        18
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        9,
+        14,
+        16,
+        17,
+        18,
+        19
+      ],
+      "clues": [
+        0
+      ],
+      "reveals": [
+        10
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        9,
+        10,
+        14,
+        16,
+        17,
+        18,
+        19
+      ],
+      "clues": [
+        10
+      ],
+      "reveals": [
+        6
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        9,
+        10,
+        14,
+        16,
+        17,
+        18,
+        19
+      ],
+      "clues": [
+        3
+      ],
+      "reveals": [
+        11
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        9,
+        10,
+        11,
+        14,
+        16,
+        17,
+        18,
+        19
+      ],
+      "clues": [
+        19
+      ],
+      "reveals": [
+        8
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        8,
+        9,
+        10,
+        11,
+        14,
+        16,
+        17,
+        18,
+        19
+      ],
+      "clues": [
+        2,
+        8
+      ],
+      "reveals": [
+        13
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        14,
+        16,
+        17,
+        18,
+        19
+      ],
+      "clues": [
+        14
+      ],
+      "reveals": [
+        13
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19
+      ],
+      "clues": [
+        14
+      ],
+      "reveals": [
+        5
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19
+      ],
+      "clues": [
+        5
+      ],
+      "reveals": [
+        15
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "clues": [
+        8
+      ],
+      "reveals": [
+        12
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "clues": [
+        17
+      ],
+      "reveals": [
+        7
+      ]
+    },
+    {
+      "flipped": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "clues": [
+        2
+      ],
+      "reveals": [
+        4
+      ]
+    }
+  ]
+}
